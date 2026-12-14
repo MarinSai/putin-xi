@@ -9,7 +9,13 @@ const data = R.map((r) => ({ d: r.date, v: VILLES[r.ville] ?? r.ville, p: NOMS[r
 
 const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le pouls sino-américain</title>
+<title>Rencontres entre présidents américains et dirigeants chinois, 1972-2026</title>
+<script>
+  /* Bloc iFrame du Grand Continent (iframe-resizer) : quand la page parente répond,
+     on retire la marge latérale (classe « embarque »). */
+  window.iFrameResizer = { onReady: function(){ document.documentElement.classList.add('embarque'); } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@iframe-resizer/child@5.5.9/index.umd.js" async></script>
 <style>
 ${FONTS}
 :root{--encre:#141414;--gris:#6e6e73;--filet:#dcdcdc;--rouge:#dd203c;
