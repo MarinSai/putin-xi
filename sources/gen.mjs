@@ -37,9 +37,13 @@ text{font-family:var(--texte);fill:var(--encre)}
 .pt.rouge{fill:var(--rouge)}
 .pt.prevue{fill:#fff;stroke:var(--rouge);stroke-width:1.4;stroke-dasharray:3 2}
 svg.attente .pt{opacity:0}
-svg.joue .pt{animation:apparait .35s ease-out both;animation-delay:calc(var(--i) * 32ms)}
+svg.joue .pt{animation:apparait .35s ease-out both;animation-delay:calc(var(--i) * 28ms)}
+svg.attente .e26{opacity:0}
+svg.joue .pt.r26{transform-box:fill-box;transform-origin:50% 100%;animation:monte .5s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(1750ms + var(--k) * 450ms)}
+svg.joue .e26{animation:apparait .4s ease-out both;animation-delay:calc(1850ms + var(--k) * 450ms)}
+@keyframes monte{from{opacity:0;transform:scaleY(.05)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes apparait{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){svg.joue .pt{animation:none}}
+@media (prefers-reduced-motion:reduce){svg.joue .pt,svg.joue .e26{animation:none}}
 .axe{font-size:11.5px;fill:var(--gris);font-variant-numeric:tabular-nums}
 .axe.fort{fill:var(--rouge);font-weight:600}
 .mandat{font-size:10.5px;fill:#8a8a8f}
@@ -128,7 +132,7 @@ function rendre() {
   const A0 = 1972, A1 = 2026, n = A1 - A0 + 1;
   const pasAn = (X1 - X0) / n;
   const xc = (a) => X0 + (a - A0 + .5) * pasAn;
-  const bw = Math.min(11, pasAn * .66), SH = 20, GAP = 2, PAS = SH + GAP;
+  const bw = Math.min(11, pasAn * .66), SH = 30, GAP = 2.5, PAS = SH + GAP;
   const TOP = 30;
   const BASE = TOP + 4 * PAS;
   const yN = (k) => BASE - (k - .5) * PAS;           // centre du k-ième segment
@@ -144,15 +148,15 @@ function rendre() {
   let g = '';
   for (let a = A0; a <= A1; a++) { (PAR[a] || []).forEach((m, k) => {
     const cx = xc(a), y = BASE - (k + 1) * PAS + GAP, rouge = a === 2026, prevue = m.d === '2026-12-15';
-    const cl = prevue ? 'pt prevue' : rouge ? 'pt rouge' : 'pt';
+    const cl = (prevue ? 'pt prevue' : rouge ? 'pt rouge' : 'pt') + (rouge ? ' r26' : '');
     const i = prevue ? .7 : 0;
-    g += '<rect x="' + (cx - bw / 2 + i).toFixed(2) + '" y="' + (y + i).toFixed(2) + '" width="' + (bw - 2 * i).toFixed(2) + '" height="' + (SH - 2 * i).toFixed(2) + '" rx="2" class="' + cl + '" style="--i:' + (a - A0) + '"/>'; }); }
+    g += '<rect x="' + (cx - bw / 2 + i).toFixed(2) + '" y="' + (y + i).toFixed(2) + '" width="' + (bw - 2 * i).toFixed(2) + '" height="' + (SH - 2 * i).toFixed(2) + '" rx="2" class="' + cl + '" style="--i:' + (a - A0) + ';--k:' + k + '"/>'; }); }
   s += '<g id="pts">' + g + '</g>';
   // étiquettes de 2026, une par point
   const c26 = xc(2026), LX = c26 + r + 12;
   const E = [['Pékin','14 mai'],['Washington','24 sept.'],['Shenzhen','19 nov.'],['Miami','15 déc., prévue']];
   E.forEach(([v, d], k) => { const y = yN(k + 1) + GAP / 2 + 4.6;
-    s += '<text x="' + LX + '" y="' + y + '" class="r-ville">' + v + ' <tspan class="r-date">' + d + '</tspan></text>'; });
+    s += '<text x="' + LX + '" y="' + y + '" class="r-ville e26" style="--k:' + k + '">' + v + ' <tspan class="r-date">' + d + '</tspan></text>'; });
   // annotations
   if (!etroit) {
     s += '<text x="' + (xc(1972) - r) + '" y="' + (yN(2) + 6) + '" class="note">Nixon à Pékin</text>';
