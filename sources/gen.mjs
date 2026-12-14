@@ -2,10 +2,16 @@
 import fs from 'node:fs';
 const R = JSON.parse(fs.readFileSync('./rencontres.json', 'utf8')).sort((a, b) => a.date.localeCompare(b.date));
 const FONTS = fs.readFileSync('./fonts.css', 'utf8');
-const VILLES = { Beijing: 'Pékin', 'St Petersburg': 'Saint-Pétersbourg', Seoul: 'Séoul', Hamburg: 'Hambourg', 'The Hague': 'La Haye',
-  Evian: 'Évian', 'Palm Beach': 'Mar-a-Lago', Crawford: 'Crawford', 'Rancho Mirage': 'Sunnylands', Miami: 'Miami' };
+const VILLES = {
+  fr: { Beijing: 'Pékin', 'St Petersburg': 'Saint-Pétersbourg', Seoul: 'Séoul', Hamburg: 'Hambourg', 'The Hague': 'La Haye', Evian: 'Évian',
+    'Palm Beach': 'Mar-a-Lago', 'Rancho Mirage': 'Sunnylands', London: 'Londres', Hanoi: 'Hanoï', Manila: 'Manille', 'Nusa Dua': 'Bali' },
+  es: { Beijing: 'Pekín', 'St Petersburg': 'San Petersburgo', Seoul: 'Seúl', Hamburg: 'Hamburgo', 'The Hague': 'La Haya', Evian: 'Évian',
+    'Palm Beach': 'Mar-a-Lago', 'Rancho Mirage': 'Sunnylands', London: 'Londres', Hanoi: 'Hanói', 'Nusa Dua': 'Bali', 'New York': 'Nueva York', Jakarta: 'Yakarta' },
+  it: { Beijing: 'Pechino', 'St Petersburg': 'San Pietroburgo', Seoul: 'Seul', Hamburg: 'Amburgo', 'The Hague': "L'Aia", Evian: 'Évian',
+    'Palm Beach': 'Mar-a-Lago', 'Rancho Mirage': 'Sunnylands', London: 'Londra', 'Nusa Dua': 'Bali', Jakarta: 'Giacarta' } };
 const NOMS = { 'George H. W. Bush': 'George Bush' };
-const data = R.map((r) => ({ d: r.date, v: VILLES[r.ville] ?? r.ville, p: NOMS[r.president] ?? r.president, c: r.dirigeant }));
+for (const LANG of ['fr', 'es', 'it']) {
+const data = R.map((r) => ({ d: r.date, v: VILLES[LANG][r.ville] ?? r.ville, p: NOMS[r.president] ?? r.president, c: r.dirigeant }));
 
 const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -203,5 +209,51 @@ function jouer() { const g = scene.querySelector('svg'); if (g) { g.classList.re
 if (!lance) { const io = new IntersectionObserver((e) => { if (e[0].isIntersecting && !lance) { lance = true; jouer(); io.disconnect(); } }, { threshold: .35 }); io.observe(scene); }
 </script>
 </body></html>`;
-fs.writeFileSync('../index.html', html);
+
+const TR = {
+  es: [
+    ['<html lang="fr">', '<html lang="es">'],
+    ['<title>Rencontres entre présidents américains et dirigeants chinois, 1972-2026</title>', '<title>Reuniones entre presidentes estadounidenses y dirigentes chinos, 1972-2026</title>'],
+    ["Jamais un président américain et un dirigeant chinois ne s'étaient vus aussi souvent en une année", 'Nunca un presidente estadounidense y un dirigente chino se habían reunido tantas veces en un año'],
+    ['Rencontres en personne entre le président des États-Unis et le dirigeant chinois, par année, depuis 1972. Chaque rectangle représente une rencontre.', 'Reuniones en persona entre el presidente de Estados Unidos y el dirigente chino, por año, desde 1972. Cada rectángulo representa una reunión.'],
+    ["Source : Office of the Historian (département d'État), archives de la Maison-Blanche, ministère chinois des Affaires étrangères, base COLT (université de Denver) · Graphique : Le Grand Continent", 'Fuente: Office of the Historian (Departamento de Estado), archivos de la Casa Blanca, Ministerio de Asuntos Exteriores de China, base de datos COLT (Universidad de Denver) · Gráfico: El Grand Continent'],
+    ["const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];", "const MOIS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];"],
+    ["return (j===1?'1er':j)+' '+MOIS[m-1]+(an?' '+y:'');", "return j+' de '+MOIS[m-1]+(an?' de '+y:'');"],
+    ['Rencontres par année entre présidents américains et dirigeants chinois, 1972-2026 : jamais plus de trois par an avant 2026, quatre en 2026.', 'Reuniones por año entre presidentes estadounidenses y dirigentes chinos, 1972-2026: nunca más de tres al año antes de 2026, cuatro en 2026.'],
+    ['Rencontres par année entre présidents américains et dirigeants chinois, 1972-2026.', 'Reuniones por año entre presidentes estadounidenses y dirigentes chinos, 1972-2026.'],
+    ['Maximum avant 2026 : trois rencontres par an', 'Máximo antes de 2026: tres reuniones al año'],
+    ['maximum avant 2026 : 3 par an', 'máximo antes de 2026: 3 al año'],
+    ['2026 : 4 rencontres', '2026: 4 reuniones'],
+    ["[['Pékin','14 mai'],['Washington','24 sept.'],['Shenzhen','19 nov.'],['Miami','15 déc., prévue']]", "[['Pekín','14 de mayo'],['Washington','24 de sept.'],['Shenzhen','19 de nov.'],['Miami','15 de dic., prevista']]"],
+    ['Nixon à Pékin', 'Nixon en Pekín'], ['Obama et Hu, 2009-2011', 'Obama y Hu, 2009-2011'],
+    ['>Tiananmen<', '>Tiananmén<'], ['>pandémie<', '>pandemia<'],
+    ["'États-Unis'", "'Estados Unidos'"], ["'Chine'", "'China'"],
+    ["' : ' + L.length + ' rencontre' + (L.length > 1 ? 's' : '')", "': ' + L.length + (L.length > 1 ? ' reuniones' : ' reunión')"],
+    ["' (prévue)'", "' (prevista)'"], ["' et '", "' y '"],
+  ],
+  it: [
+    ['<html lang="fr">', '<html lang="it">'],
+    ['<title>Rencontres entre présidents américains et dirigeants chinois, 1972-2026</title>', '<title>Incontri tra presidenti americani e leader cinesi, 1972-2026</title>'],
+    ["Jamais un président américain et un dirigeant chinois ne s'étaient vus aussi souvent en une année", 'Mai un presidente americano e un leader cinese si erano incontrati così spesso in un anno'],
+    ['Rencontres en personne entre le président des États-Unis et le dirigeant chinois, par année, depuis 1972. Chaque rectangle représente une rencontre.', 'Incontri di persona tra il presidente degli Stati Uniti e il leader cinese, per anno, dal 1972. Ogni rettangolo rappresenta un incontro.'],
+    ["Source : Office of the Historian (département d'État), archives de la Maison-Blanche, ministère chinois des Affaires étrangères, base COLT (université de Denver) · Graphique : Le Grand Continent", 'Fonte: Office of the Historian (Dipartimento di Stato), archivi della Casa Bianca, ministero degli Affari esteri cinese, database COLT (Università di Denver) · Grafico: Il Grand Continent'],
+    ["const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];", "const MOIS = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];"],
+    ["return (j===1?'1er':j)+' '+MOIS[m-1]+(an?' '+y:'');", "return (j===1?'1º':j)+' '+MOIS[m-1]+(an?' '+y:'');"],
+    ['Rencontres par année entre présidents américains et dirigeants chinois, 1972-2026 : jamais plus de trois par an avant 2026, quatre en 2026.', "Incontri per anno tra presidenti americani e leader cinesi, 1972-2026: mai più di tre all\\'anno prima del 2026, quattro nel 2026."],
+    ['Rencontres par année entre présidents américains et dirigeants chinois, 1972-2026.', 'Incontri per anno tra presidenti americani e leader cinesi, 1972-2026.'],
+    ['Maximum avant 2026 : trois rencontres par an', "Massimo prima del 2026: tre incontri all\\'anno"],
+    ['maximum avant 2026 : 3 par an', "massimo prima del 2026: 3 all\\'anno"],
+    ['2026 : 4 rencontres', '2026: 4 incontri'],
+    ["[['Pékin','14 mai'],['Washington','24 sept.'],['Shenzhen','19 nov.'],['Miami','15 déc., prévue']]", "[['Pechino','14 maggio'],['Washington','24 sett.'],['Shenzhen','19 nov.'],['Miami','15 dic., previsto']]"],
+    ['Nixon à Pékin', 'Nixon a Pechino'], ['Obama et Hu, 2009-2011', 'Obama e Hu, 2009-2011'],
+    ['>pandémie<', '>pandemia<'],
+    ["'États-Unis'", "'Stati Uniti'"], ["'Chine'", "'Cina'"],
+    ["' : ' + L.length + ' rencontre' + (L.length > 1 ? 's' : '')", "': ' + L.length + (L.length > 1 ? ' incontri' : ' incontro')"],
+    ["' (prévue)'", "' (previsto)'"], ["' et '", "' e '"],
+  ] };
+let out = html;
+if (LANG !== 'fr') for (const [a, b] of TR[LANG]) { if (!out.includes(a)) throw new Error(LANG + ' introuvable : ' + a.slice(0, 60)); out = out.split(a).join(b); }
+fs.writeFileSync(LANG === 'fr' ? '../index.html' : '../' + LANG + '.html', out);
+}
+
 console.log('ok');
