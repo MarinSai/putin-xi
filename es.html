@@ -20,8 +20,8 @@ html.embarque{--marge:0px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff;color:var(--encre);font-family:var(--texte);-webkit-text-size-adjust:100%}
 .bloc{max-width:1040px;margin:0 auto;padding:6px var(--marge) 10px;display:flex;flex-direction:column;gap:12px}
-h1{font-family:var(--titre);font-weight:700;font-size:clamp(21px,3.3vw,28px);line-height:1.16;text-wrap:pretty}
-.chapo{font-size:15px;line-height:1.4;color:var(--gris)}
+h1{font-family:var(--titre);font-weight:700;font-size:clamp(21px,3.3vw,28px);line-height:1.16;text-wrap:balance;max-width:var(--largeur-graph,none)}
+.chapo{font-size:15px;line-height:1.4;color:var(--gris);max-width:var(--largeur-graph,none)}
 .scene{position:relative;line-height:0;margin-top:4px}
 .scene svg{display:block;overflow:visible}
 text{font-family:var(--texte);fill:var(--encre)}
@@ -123,7 +123,7 @@ function rendreVertical(W) {
 let droiteMesuree = 0;
 function rendre(profondeur = 0) {
   const W = Math.max(320, scene.clientWidth), etroit = W < 640;
-  if (etroit) return rendreVertical(W);
+  if (etroit) { document.documentElement.style.setProperty('--largeur-graph', 'none'); return rendreVertical(W); }
   const DROITE = droiteMesuree || 176;
   const X0 = 0, X1 = W - DROITE;
   const A0 = 1972, A1 = 2026, n = A1 - A0 + 1;
@@ -189,6 +189,7 @@ function rendre(profondeur = 0) {
   let maxL = 0; scene.querySelectorAll('.e26').forEach((t) => { try { maxL = Math.max(maxL, t.getBBox().width); } catch (e) {} });
   const voulu = Math.ceil(maxL + 12 + r + pasAn * .5) + 1;
   if (maxL > 0 && Math.abs(voulu - DROITE) > 1 && profondeur < 3) { droiteMesuree = voulu; return rendre(profondeur + 1); }
+  document.documentElement.style.setProperty('--largeur-graph', Math.round(xc(2026) + pasAn * .5) + 'px');
   scene.querySelectorAll('.cible').forEach((rc) => {
     rc.addEventListener('mouseenter', () => { const a = +rc.dataset.a, L = PAR[a];
       bulle.innerHTML = '<b>' + a + ': ' + L.length + (L.length > 1 ? ' reuniones' : ' reunión') + '</b>' +
