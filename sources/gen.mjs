@@ -130,10 +130,11 @@ function rendreVertical(W) {
   if (!fige && !lance) scene.querySelector('svg').classList.add('attente');
   return {};
 }
-function rendre() {
+let droiteMesuree = 0;
+function rendre(profondeur = 0) {
   const W = Math.max(320, scene.clientWidth), etroit = W < 640;
   if (etroit) return rendreVertical(W);
-  const DROITE = 176;
+  const DROITE = droiteMesuree || 176;
   const X0 = 0, X1 = W - DROITE;
   const A0 = 1972, A1 = 2026, n = A1 - A0 + 1;
   const pasAn = (X1 - X0) / n;
@@ -179,7 +180,7 @@ function rendre() {
   // axe
   const yA = BASE + 40;
   (etroit ? [1972, 1990, 2010] : [1972, 1980, 1990, 2000, 2010, 2020]).forEach((a) => {
-    s += '<text x="' + xc(a).toFixed(1) + '" y="' + yA + '" text-anchor="middle" class="axe">' + a + '</text>'; });
+    s += '<text x="' + (a === 1972 ? X0 : xc(a)).toFixed(1) + '" y="' + yA + '" text-anchor="' + (a === 1972 ? 'start' : 'middle') + '" class="axe">' + a + '</text>'; });
   s += '<text x="' + c26.toFixed(1) + '" y="' + yA + '" text-anchor="middle" class="axe fort">2026</text>';
   const rangee = (y, items, titre) => { let o = '';
     items.forEach(([nm, d0, f0], i) => { const a = X0 + (Math.max(d0, A0) - A0) * pasAn, b = X0 + (Math.min(f0, 2027) - A0) * pasAn;
@@ -194,6 +195,10 @@ function rendre() {
   scene.querySelectorAll('svg').forEach((x) => x.remove());
   scene.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Rencontres par année entre présidents américains et dirigeants chinois, 1972-2026 : jamais plus de trois par an avant 2026, quatre en 2026.">' + s + '</svg>');
   if (!fige && !lance) scene.querySelector('svg').classList.add('attente');
+  // largeur réelle des étiquettes de 2026 : la plus longue doit toucher le bord droit
+  let maxL = 0; scene.querySelectorAll('.e26').forEach((t) => { try { maxL = Math.max(maxL, t.getBBox().width); } catch (e) {} });
+  const voulu = Math.ceil(maxL + 12 + r + pasAn * .5) + 1;
+  if (maxL > 0 && Math.abs(voulu - DROITE) > 1 && profondeur < 3) { droiteMesuree = voulu; return rendre(profondeur + 1); }
   scene.querySelectorAll('.cible').forEach((rc) => {
     rc.addEventListener('mouseenter', () => { const a = +rc.dataset.a, L = PAR[a];
       bulle.innerHTML = '<b>' + a + ' : ' + L.length + ' rencontre' + (L.length > 1 ? 's' : '') + '</b>' +
@@ -203,6 +208,7 @@ function rendre() {
   return {};
 }
 geo = rendre();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { droiteMesuree = 0; geo = rendre(); });
 let lw = scene.clientWidth;
 new ResizeObserver(() => { if (Math.abs(scene.clientWidth - lw) > 1) { lw = scene.clientWidth; geo = rendre(); } }).observe(scene);
 function jouer() { const g = scene.querySelector('svg'); if (g) { g.classList.remove('attente'); g.classList.add('joue'); } }
