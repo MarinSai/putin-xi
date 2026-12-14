@@ -1,0 +1,66 @@
+date,annee,president,dirigeant,ville,pays,lat,lon,format,statut
+1972-02-21,1972,Richard Nixon,Mao Zedong,Beijing,China,39.9042,116.4074,visite,réalisée
+1975-12-02,1975,Gerald Ford,Mao Zedong,Beijing,China,39.9042,116.4074,visite,réalisée
+1979-01-29,1979,Jimmy Carter,Deng Xiaoping,Washington,United States,38.9072,-77.0369,visite,réalisée
+1984-04-28,1984,Ronald Reagan,Deng Xiaoping,Beijing,China,39.9042,116.4074,visite,réalisée
+1989-02-26,1989,George H. W. Bush,Deng Xiaoping,Beijing,China,39.9042,116.4074,visite,réalisée
+1993-11-19,1993,Bill Clinton,Jiang Zemin,Seattle,United States,47.6062,-122.3321,marge,réalisée
+1994-11-14,1994,Bill Clinton,Jiang Zemin,Jakarta,Indonesia,-6.2088,106.8456,marge,réalisée
+1995-10-24,1995,Bill Clinton,Jiang Zemin,New York,United States,40.7128,-74.006,marge,réalisée
+1996-11-24,1996,Bill Clinton,Jiang Zemin,Manila,Philippines,14.5995,120.9842,marge,réalisée
+1997-10-29,1997,Bill Clinton,Jiang Zemin,Washington,United States,38.9072,-77.0369,visite,réalisée
+1997-11-24,1997,Bill Clinton,Jiang Zemin,Vancouver,Canada,49.2827,-123.1207,marge,réalisée
+1998-06-27,1998,Bill Clinton,Jiang Zemin,Beijing,China,39.9042,116.4074,visite,réalisée
+1999-09-11,1999,Bill Clinton,Jiang Zemin,Auckland,New Zealand,-36.8485,174.7633,marge,réalisée
+2000-09-08,2000,Bill Clinton,Jiang Zemin,New York,United States,40.7128,-74.006,marge,réalisée
+2000-11-16,2000,Bill Clinton,Jiang Zemin,Bandar Seri Begawan,Brunei,4.9031,114.9398,marge,réalisée
+2001-10-19,2001,George W. Bush,Jiang Zemin,Shanghai,China,31.2304,121.4737,marge,réalisée
+2002-02-21,2002,George W. Bush,Jiang Zemin,Beijing,China,39.9042,116.4074,visite,réalisée
+2002-10-25,2002,George W. Bush,Jiang Zemin,Crawford,United States,31.5341,-97.4439,visite,réalisée
+2003-06-01,2003,George W. Bush,Hu Jintao,Evian,France,46.4006,6.5897,marge,réalisée
+2003-10-19,2003,George W. Bush,Hu Jintao,Bangkok,Thailand,13.7563,100.5018,marge,réalisée
+2004-11-20,2004,George W. Bush,Hu Jintao,Santiago,Chile,-33.4489,-70.6693,marge,réalisée
+2005-07-07,2005,George W. Bush,Hu Jintao,Gleneagles,United Kingdom,56.2846,-3.7146,marge,réalisée
+2005-09-13,2005,George W. Bush,Hu Jintao,New York,United States,40.7128,-74.006,marge,réalisée
+2005-11-20,2005,George W. Bush,Hu Jintao,Beijing,China,39.9042,116.4074,visite,réalisée
+2006-04-20,2006,George W. Bush,Hu Jintao,Washington,United States,38.9072,-77.0369,visite,réalisée
+2006-07-16,2006,George W. Bush,Hu Jintao,St Petersburg,Russia,59.9311,30.3609,marge,réalisée
+2006-11-19,2006,George W. Bush,Hu Jintao,Hanoi,Vietnam,21.0278,105.8342,marge,réalisée
+2007-06-08,2007,George W. Bush,Hu Jintao,Heiligendamm,Germany,54.145,11.845,marge,réalisée
+2007-09-06,2007,George W. Bush,Hu Jintao,Sydney,Australia,-33.8688,151.2093,marge,réalisée
+2008-07-09,2008,George W. Bush,Hu Jintao,Toyako,Japan,42.56,140.82,marge,réalisée
+2008-08-10,2008,George W. Bush,Hu Jintao,Beijing,China,39.9042,116.4074,visite,réalisée
+2008-11-21,2008,George W. Bush,Hu Jintao,Lima,Peru,-12.0464,-77.0428,marge,réalisée
+2009-04-01,2009,Barack Obama,Hu Jintao,London,United Kingdom,51.5074,-0.1278,marge,réalisée
+2009-09-22,2009,Barack Obama,Hu Jintao,New York,United States,40.7128,-74.006,marge,réalisée
+2009-11-17,2009,Barack Obama,Hu Jintao,Beijing,China,39.9042,116.4074,visite,réalisée
+2010-04-12,2010,Barack Obama,Hu Jintao,Washington,United States,38.9072,-77.0369,marge,réalisée
+2010-06-26,2010,Barack Obama,Hu Jintao,Toronto,Canada,43.6532,-79.3832,marge,réalisée
+2010-11-11,2010,Barack Obama,Hu Jintao,Seoul,South Korea,37.5665,126.978,marge,réalisée
+2011-01-19,2011,Barack Obama,Hu Jintao,Washington,United States,38.9072,-77.0369,visite,réalisée
+2011-11-03,2011,Barack Obama,Hu Jintao,Cannes,France,43.5528,7.0174,marge,réalisée
+2011-11-12,2011,Barack Obama,Hu Jintao,Honolulu,United States,21.3069,-157.8583,marge,réalisée
+2012-03-26,2012,Barack Obama,Hu Jintao,Seoul,South Korea,37.5665,126.978,marge,réalisée
+2012-06-19,2012,Barack Obama,Hu Jintao,Los Cabos,Mexico,23.0631,-109.7024,marge,réalisée
+2013-06-07,2013,Barack Obama,Xi Jinping,Rancho Mirage,United States,33.7397,-116.4128,informel,réalisée
+2013-09-06,2013,Barack Obama,Xi Jinping,St Petersburg,Russia,59.9311,30.3609,marge,réalisée
+2014-03-24,2014,Barack Obama,Xi Jinping,The Hague,Netherlands,52.0705,4.3007,marge,réalisée
+2014-11-12,2014,Barack Obama,Xi Jinping,Beijing,China,39.9042,116.4074,visite,réalisée
+2015-09-25,2015,Barack Obama,Xi Jinping,Washington,United States,38.9072,-77.0369,visite,réalisée
+2015-11-30,2015,Barack Obama,Xi Jinping,Le Bourget,France,48.935,2.425,marge,réalisée
+2016-03-31,2016,Barack Obama,Xi Jinping,Washington,United States,38.9072,-77.0369,marge,réalisée
+2016-09-03,2016,Barack Obama,Xi Jinping,Hangzhou,China,30.2741,120.1551,marge,réalisée
+2016-11-19,2016,Barack Obama,Xi Jinping,Lima,Peru,-12.0464,-77.0428,marge,réalisée
+2017-04-06,2017,Donald Trump,Xi Jinping,Palm Beach,United States,26.7056,-80.0364,informel,réalisée
+2017-07-08,2017,Donald Trump,Xi Jinping,Hamburg,Germany,53.5511,9.9937,marge,réalisée
+2017-11-09,2017,Donald Trump,Xi Jinping,Beijing,China,39.9042,116.4074,visite,réalisée
+2018-12-01,2018,Donald Trump,Xi Jinping,Buenos Aires,Argentina,-34.6037,-58.3816,marge,réalisée
+2019-06-29,2019,Donald Trump,Xi Jinping,Osaka,Japan,34.6937,135.5023,marge,réalisée
+2022-11-14,2022,Joe Biden,Xi Jinping,Nusa Dua,Indonesia,-8.8008,115.233,marge,réalisée
+2023-11-15,2023,Joe Biden,Xi Jinping,Woodside,United States,37.4299,-122.2539,marge,réalisée
+2024-11-16,2024,Joe Biden,Xi Jinping,Lima,Peru,-12.0464,-77.0428,marge,réalisée
+2025-10-30,2025,Donald Trump,Xi Jinping,Busan,South Korea,35.1796,129.0756,marge,réalisée
+2026-05-14,2026,Donald Trump,Xi Jinping,Beijing,China,39.9042,116.4074,visite,réalisée
+2026-09-24,2026,Donald Trump,Xi Jinping,Washington,United States,38.9072,-77.0369,visite,réalisée
+2026-11-19,2026,Donald Trump,Xi Jinping,Shenzhen,China,22.5431,114.0579,marge,réalisée
+2026-12-15,2026,Donald Trump,Xi Jinping,Miami,United States,25.8128,-80.3389,marge,prévue
